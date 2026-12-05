@@ -8,8 +8,10 @@
       background: #0a0a0a;
       font-family: Arial, sans-serif;
       color: white;
+      overflow: hidden;
     }
 
+    /* Barra superior */
     #topo {
       background: linear-gradient(90deg, #ff0033, #6600ff);
       padding: 12px;
@@ -53,25 +55,75 @@
       background: #cc0029;
     }
 
-    iframe {
+    /* Área do navegador */
+    #view {
       width: 100%;
-      height: calc(100vh - 60px);
+      height: calc(100vh - 120px);
       border: none;
       background: #000;
+    }
+
+    /* Painel inferior */
+    #painel {
+      height: 60px;
+      background: #0a0a0a;
+      border-top: 2px solid #ff0033;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      box-shadow: 0 -5px 15px #6600ff;
+    }
+
+    .btn {
+      background: #1a1a1a;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      margin-right: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #6600ff;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #2a2a2a;
+      box-shadow: 0 0 15px #ff0033;
+    }
+
+    #status {
+      margin-left: auto;
+      font-size: 14px;
+      color: #ff0033;
+      text-shadow: 0 0 10px #ff0033;
     }
   </style>
 </head>
 <body>
 
+<!-- Barra superior -->
 <div id="topo">
   <div id="logo">FÚRIA</div>
   <input id="url" type="text" placeholder="Digite o endereço">
   <button id="go">IR</button>
 </div>
 
+<!-- Navegador -->
 <iframe id="view" src=""></iframe>
 
+<!-- Painel inferior -->
+<div id="painel">
+  <button class="btn" onclick="voltar()">⟵ Voltar</button>
+  <button class="btn" onclick="avancar()">Avançar ⟶</button>
+  <button class="btn" onclick="recarregar()">⟳ Recarregar</button>
+
+  <div id="status">Pronto</div>
+</div>
+
 <script>
+  const iframe = document.getElementById("view");
+  const status = document.getElementById("status");
+
   document.getElementById("go").onclick = function() {
     let endereco = document.getElementById("url").value;
 
@@ -79,10 +131,26 @@
       endereco = "https://" + endereco;
     }
 
-    // MOTOR PROXY (substitua pelo seu servidor)
-    document.getElementById("view").src =
-      "https://SEU-MOTOR-PROXY/?url=" + encodeURIComponent(endereco);
+    status.innerText = "Carregando...";
+
+    iframe.src = "https://SEU-MOTOR-PROXY/?url=" + encodeURIComponent(endereco);
+
+    iframe.onload = () => {
+      status.innerText = "Pronto";
+    };
   };
+
+  function voltar() {
+    iframe.contentWindow.history.back();
+  }
+
+  function avancar() {
+    iframe.contentWindow.history.forward();
+  }
+
+  function recarregar() {
+    iframe.contentWindow.location.reload();
+  }
 </script>
 
 </body>
